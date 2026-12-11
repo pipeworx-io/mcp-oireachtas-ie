@@ -1,0 +1,88 @@
+[
+  {
+    "name": "oireachtas_members",
+    "description": "List members of the Irish parliament (Houses of the Oireachtas, Dail and Seanad) by name, with party, constituency and house membership. Source: Houses of the Oireachtas. Returns up to limit members of a given Dail/Seanad term (default the current 34th Dail).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Part of a member name, e.g. \"Martin\"."
+        },
+        "house": {
+          "type": "string",
+          "enum": [
+            "dail",
+            "seanad"
+          ],
+          "description": "Chamber. Default dail."
+        },
+        "house_no": {
+          "type": "number",
+          "description": "Term number, e.g. 34 for the 34th Dail. Default 34."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Max members (default 20, max 100)."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "oireachtas_bills",
+    "description": "List bills before the Irish parliament (Houses of the Oireachtas) by status and date range, with bill number, sponsors, current stage and last event. Source: Houses of the Oireachtas.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "description": "Bill status: Current, Withdrawn, Enacted, Rejected, Defeated, Lapsed. Default Current."
+        },
+        "since": {
+          "type": "string",
+          "description": "Earliest bill date, YYYY-MM-DD. Default 2024-01-01."
+        },
+        "title": {
+          "type": "string",
+          "description": "Part of the bill title to match, e.g. \"housing\"."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Max bills (default 20, max 100)."
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "oireachtas_divisions",
+    "description": "List recorded votes (divisions) in the Dail or Seanad since a date, with outcome and tally. Source: Houses of the Oireachtas.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "since": {
+          "type": "string",
+          "description": "Earliest date, YYYY-MM-DD. Default 2026-01-01."
+        },
+        "house": {
+          "type": "string",
+          "enum": [
+            "dail",
+            "seanad"
+          ],
+          "description": "Chamber. Default dail."
+        },
+        "house_no": {
+          "type": "number",
+          "description": "Term number. Default 34."
+        },
+        "limit": {
+          "type": "number",
+          "description": "Max divisions (default 20, max 100)."
+        }
+      },
+      "required": []
+    }
+  }
+]
